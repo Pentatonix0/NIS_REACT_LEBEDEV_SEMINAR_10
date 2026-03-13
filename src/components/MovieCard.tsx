@@ -14,12 +14,17 @@ export function MovieCard({
   return (
     <article
       className={
-        viewMode === 'grid' ? 'movie-card movie-card--grid' : 'movie-card movie-card--list'
+        viewMode === 'grid'
+          ? 'movie-card movie-card--grid'
+          : 'movie-card movie-card--list'
       }
     >
       <div
         className="movie-card__poster-wrap movie-card__poster-tile"
-        style={{ background: movie.palette.background, color: movie.palette.text }}
+        style={{
+          background: movie.palette.background,
+          color: movie.palette.text,
+        }}
         aria-label={`Цветовая карточка фильма ${movie.title}`}
       >
         <span

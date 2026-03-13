@@ -18,7 +18,11 @@ export function MovieGrid({
 
   return (
     <section
-      className={viewMode === 'grid' ? 'movie-layout movie-layout--grid' : 'movie-layout movie-layout--list'}
+      className={
+        viewMode === 'grid'
+          ? 'movie-layout movie-layout--grid'
+          : 'movie-layout movie-layout--list'
+      }
       aria-live="polite"
     >
       {movies.map((movie) => (

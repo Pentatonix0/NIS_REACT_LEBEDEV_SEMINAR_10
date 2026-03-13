@@ -1,4 +1,4 @@
-import type { ChangeEventHandler, RefObject } from 'react';
+import type { ChangeEventHandler } from 'react';
 import type { FilterMode, ViewMode } from '../types/movie';
 
 type MovieToolbarProps = {
@@ -6,7 +6,7 @@ type MovieToolbarProps = {
   activeView: ViewMode;
   totalCount: number;
   favoriteCount: number;
-  inputRef: RefObject<HTMLInputElement | null>;
+  searchQuery: string;
   onFilterChange: (filterMode: FilterMode) => void;
   onSearchChange: ChangeEventHandler<HTMLInputElement>;
   onViewChange: (viewMode: ViewMode) => void;
@@ -17,7 +17,7 @@ export function MovieToolbar({
   activeView,
   totalCount,
   favoriteCount,
-  inputRef,
+  searchQuery,
   onFilterChange,
   onSearchChange,
   onViewChange,
@@ -53,9 +53,9 @@ export function MovieToolbar({
       <label className="search-field">
         <span className="toolbar__label">Поиск по названию</span>
         <input
-          ref={inputRef}
           type="text"
           placeholder="Например, Дюна"
+          value={searchQuery}
           onChange={onSearchChange}
         />
       </label>

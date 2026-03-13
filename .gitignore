@@ -1,4 +1,6 @@
 node_modules/
 dist/
+coverage/
+.husky/_/
 *.log
 .DS_Store

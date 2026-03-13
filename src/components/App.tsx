@@ -1,6 +1,12 @@
-import { useMemo, useRef, useState } from 'react';
+import type { ChangeEvent } from 'react';
+import { useMemo, useState } from 'react';
 import { initialMovies } from '../data/movies';
 import type { FilterMode, Movie, ViewMode } from '../types/movie';
+import {
+  countFavoriteMovies,
+  filterMovies,
+  toggleMovieFavorite,
+} from '../utils/movie-utils';
 import { MovieGrid } from './MovieGrid';
 import { MovieToolbar } from './MovieToolbar';
 
@@ -8,43 +14,21 @@ export default function App() {
   const [movies, setMovies] = useState<Movie[]>(initialMovies);
   const [filterMode, setFilterMode] = useState<FilterMode>('all');
   const [viewMode, setViewMode] = useState<ViewMode>('grid');
-  const [searchRefreshToken, setSearchRefreshToken] = useState(0);
+  const [searchQuery, setSearchQuery] = useState('');
 
-  const searchInputRef = useRef<HTMLInputElement>(null);
-  const searchQueryRef = useRef('');
+  const favoriteCount = useMemo(() => countFavoriteMovies(movies), [movies]);
 
-  const favoriteCount = useMemo(
-    () => movies.filter((movie) => movie.isFavorite).length,
-    [movies],
+  const filteredMovies = useMemo(
+    () => filterMovies(movies, filterMode, searchQuery),
+    [filterMode, movies, searchQuery],
   );
 
-  const filteredMovies = useMemo(() => {
-    const normalizedQuery = searchQueryRef.current.trim().toLowerCase();
-
-    return movies.filter((movie) => {
-      const passesFavoriteFilter =
-        filterMode === 'all' ? true : movie.isFavorite;
-      const passesSearchFilter = movie.title
-        .toLowerCase()
-        .includes(normalizedQuery);
-
-      return passesFavoriteFilter && passesSearchFilter;
-    });
-  }, [filterMode, movies, searchRefreshToken]);
-
   const handleFavoriteToggle = (movieId: number) => {
-    setMovies((currentMovies) =>
-      currentMovies.map((movie) =>
-        movie.id === movieId
-          ? { ...movie, isFavorite: !movie.isFavorite }
-          : movie,
-      ),
-    );
+    setMovies((currentMovies) => toggleMovieFavorite(currentMovies, movieId));
   };
 
-  const handleSearchChange = () => {
-    searchQueryRef.current = searchInputRef.current?.value ?? '';
-    setSearchRefreshToken((currentValue) => currentValue + 1);
+  const handleSearchChange = (event: ChangeEvent<HTMLInputElement>) => {
+    setSearchQuery(event.target.value);
   };
 
   return (
@@ -76,7 +60,7 @@ export default function App() {
           activeView={viewMode}
           totalCount={movies.length}
           favoriteCount={favoriteCount}
-          inputRef={searchInputRef}
+          searchQuery={searchQuery}
           onFilterChange={setFilterMode}
           onSearchChange={handleSearchChange}
           onViewChange={setViewMode}

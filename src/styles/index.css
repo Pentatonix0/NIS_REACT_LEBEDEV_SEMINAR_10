@@ -32,8 +32,16 @@ body {
   margin: 0;
   color: var(--text-main);
   background:
-    radial-gradient(circle at top left, rgba(31, 95, 191, 0.12), transparent 28%),
-    radial-gradient(circle at top right, rgba(0, 137, 123, 0.1), transparent 22%),
+    radial-gradient(
+      circle at top left,
+      rgba(31, 95, 191, 0.12),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at top right,
+      rgba(0, 137, 123, 0.1),
+      transparent 22%
+    ),
     linear-gradient(180deg, #f8fbff 0%, var(--bg) 55%, var(--bg-accent) 100%);
 }
 
@@ -253,7 +261,7 @@ button {
 .movie-card__poster-wrap {
   background:
     linear-gradient(135deg, rgba(31, 95, 191, 0.12), rgba(0, 137, 123, 0.08)),
-  var(--surface-soft);
+    var(--surface-soft);
 }
 
 .movie-card__poster-tile {
