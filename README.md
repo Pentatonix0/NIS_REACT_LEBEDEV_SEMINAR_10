@@ -72,6 +72,8 @@ npm run build
 - `pre-commit`-хуки;
 - GitHub CI.
 
-## Скрин главной страницы
+## Summary
 
-![Главная страница приложения](docs/main-page.png)
+Краткий итог по тестам вынесен в `docs/summary.png`.
+
+![Сводка по тестам](docs/summary.png)
